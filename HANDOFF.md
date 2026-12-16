@@ -310,8 +310,11 @@ Un clic sur un portrait permet aussi d'ajouter une photo, mais elle reste dans c
 | 1180 px et plus | Menu complet avec panneaux |
 | Moins de 1180 px | Bouton de menu et menu plein écran |
 | 900 px et moins | Une colonne, texte en haut et tour au centre, liste des États à faire glisser, photo des métiers fixée en haut |
+| 900 px et moins, contenu | Textes secondaires masqués (classe `dk` dans `build.py`) : détails des métiers, phrase sur la surface, fin du texte ANGA, biographie du DG, description des écoles (la ville reste), seconde photo des écoles. Titres et textes réduits d'environ 15 %. Équipe en liste compacte (portrait de 60 px), représentations en ligne |
+| 600 à 900 px | Directeurs sur deux colonnes |
 | 430 px et moins | Les quatre instances sur une colonne |
-| 400 px et moins | Accès rapides resserrés |
+| 400 px et moins | Accès rapides et barre de navigation resserrés |
+| 350 px et moins | Le mot ASECNA disparaît de la barre, l'emblème reste |
 
 Les cibles tactiles principales font au moins 44 px.
 

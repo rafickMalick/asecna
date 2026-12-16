@@ -19,6 +19,8 @@ document.addEventListener('visibilitychange',()=>boucles.forEach(sync));
 const smil=new Set();let smRaf=0,smT=0;
 const smTick=ms=>{smRaf=0;if(!smil.size)return;if(ms-smT>=30){smT=ms;const t=ms/1000;smil.forEach(s=>s.setCurrentTime(t))}smRaf=requestAnimationFrame(smTick)};
 const lent=s=>{s.pauseAnimations();return{resume(){smil.add(s);smRaf||(smRaf=requestAnimationFrame(smTick))},pause(){smil.delete(s)}}};
+/* photos des métiers : superposées et révélées tour à tour ; chargées toutes dès que la section approche, pour qu'un défilement rapide ne montre pas de cadre vide */
+{const sh=$$('.shots img'),m=$('#metiers');if(sh.length&&m){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){sh.forEach(i=>i.loading='eager');io.disconnect()}},{rootMargin:'900px 0px'});io.observe(m)}}
 $$('.deco,.rays').forEach(s=>s.pauseAnimations&&boucle(s,[lent(s)],undefined,false));boucle($('.stage'));boucle($('.photo'));boucle($('.anga'));
 /* navigation */
 const nav=$('.nav'),drop=$('.menu>.drop'),items=$$('.menu>li.top'),wide=matchMedia('(min-width:1180px)');

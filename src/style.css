@@ -183,3 +183,44 @@ figcaption{position:absolute;left:18px;bottom:16px;right:18px;width:fit-content;
 /* navigateurs plus anciens */
 @supports not (height:1svh){.globe{--W:max(100vw,148vh)}@media(max-width:900px){.globe{--W:max(97vh,150vw)}}}
 @supports not (transition-timing-function:linear(0,1)){:root{--spring:cubic-bezier(.34,1.4,.64,1)}}
+
+/* mobile allégé : textes secondaires masqués (.dk), tailles réduites, cases compactes */
+@media(max-width:900px){
+.dk{display:none!important}
+h2,.step h2{font-size:clamp(26px,7.2vw,36px)}
+.step p{font-size:16px;margin-top:14px}
+.big{font-size:min(11vw,84px)}
+.duo b{font-size:32px}.duo span{font-size:14px}
+.lead{font-size:16.5px;margin-top:14px}
+.manif{font-size:clamp(22px,6.2vw,32px)}
+.time b{font-size:26px}.time p{font-size:15px}
+.serv{min-height:42svh;padding:22px 8px}
+.serv h3{font-size:24px}.serv .p{font-size:16.5px;margin-top:10px}
+.exp h3{font-size:20px}.exp .k{font-size:30px}.exp .x p{font-size:15.5px}
+.team{margin-top:28px;gap:8px}
+.dg{display:grid;grid-template-columns:92px minmax(0,1fr);gap:2px 16px;align-items:center}
+.dg .por{grid-row:span 2;width:92px;font-size:30px;border-radius:22px}
+.dg h3{font-size:22px;margin-top:0;align-self:end}
+.dg p{margin-top:0;font-size:15px;align-self:start}
+.dirs{grid-template-columns:minmax(0,1fr);gap:0}
+.dirs li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:2px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.dirs .por{grid-row:span 2;width:60px;aspect-ratio:1;border-radius:16px;font-size:18px}
+.dirs h3{font-size:17px;margin-top:0;align-self:end}
+.dirs p{font-size:14px;margin-top:0;align-self:start}
+.dg .por em,.dirs .por em{clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0;white-space:nowrap}
+.inst b{font-size:18px}
+.sch strong{font-size:28px}.sch p{font-size:15px}.sch a{padding:16px 0}
+.une{min-height:400px}.une h3{font-size:23px}.une p{font-size:15px}
+.nl h3{font-size:17.5px}
+.res h3{font-size:22px}.res p{font-size:15px}
+.orbw{max-width:300px}
+.foot h2{font-size:clamp(22px,6.6vw,40px)}
+.cols{gap:28px}
+.cols .reps{columns:auto;display:flex;flex-wrap:wrap;row-gap:2px}.cols .reps li{padding:0;white-space:nowrap}.cols .reps li:not(:last-child)::after{content:"·";color:#6F86A6;margin:0 .45em}
+.cols p,.cols li,.cols a{font-size:15px}
+}
+/* tablette : directeurs sur deux colonnes */
+@media(min-width:600px) and (max-width:900px){.dirs{grid-template-columns:1fr 1fr;column-gap:28px}}
+/* petits téléphones : la barre doit garder recherche, jour/nuit et menu */
+@media(max-width:400px){.nav__bar{gap:4px;padding-left:10px}.logo{gap:7px;font-size:17px;padding-right:4px}.logo img{width:34px;height:34px}.ic{width:40px;height:40px}.tools{gap:2px;margin-left:2px}.sun{width:60px}[data-mode=night] .sun i{transform:translateX(16px)}}
+@media(max-width:350px){.logo span{display:none}}
