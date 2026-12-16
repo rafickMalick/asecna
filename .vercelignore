@@ -1,0 +1,5 @@
+# Vercel ne reçoit que le site déjà construit : pas de build Python côté Vercel
+/*
+!/dist
+!/vercel.json
+/dist/index.html
