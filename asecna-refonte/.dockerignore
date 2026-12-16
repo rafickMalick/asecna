@@ -1,7 +1,0 @@
-.git
-dist
-**/__pycache__
-**/*.pyc
-node_modules
-*.zip
-docker-compose.yml
