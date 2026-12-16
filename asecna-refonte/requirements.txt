@@ -1,0 +1,7 @@
+# Outils du build (python3 build.py). Tous facultatifs : sans eux le build marche,
+# mais les images ne sont ni converties en WebP ni redimensionnées, la tour et l'avion
+# restent détourés par filtres SVG au chargement, et les polices ne sont pas allégées.
+pillow>=9.5
+numpy>=1.26
+fonttools>=4.50
+brotli>=1.1

@@ -1,0 +1,16 @@
+# Lancer :   docker-compose up -d --build      (ou docker compose up -d --build)
+# Ouvrir :   http://localhost:8080             (autre port : PORT=9000 docker-compose up -d)
+# Arrêter :  docker-compose down
+services:
+  site:
+    build: .
+    image: asecna-refonte
+    container_name: asecna-refonte
+    ports:
+      - "${PORT:-8080}:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
